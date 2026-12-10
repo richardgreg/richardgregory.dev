@@ -1,0 +1,30 @@
+# {{ site.Title }}
+
+> {{ site.Params.description }}
+
+{{ with site.Params.availability }}{{ . }}{{ end }}
+
+## About
+
+- Role: {{ site.Params.jobTitle }}
+{{- with site.Params.location }}
+- Location: {{ . }}
+{{- end }}
+{{- with site.Params.knowsAbout }}
+- Focus areas: {{ delimit . ", " }}
+{{- end }}
+
+## Key pages
+
+- [CV]({{ "cv/" | absURL }}): experience, skills, education and availability
+- [Writing]({{ "posts/" | absURL }}): technical posts on Ethereum protocol work
+- [RSS feed]({{ "index.xml" | absURL }}): full-text feed of all posts
+
+## Profiles
+{{ range $name, $url := site.Params.social }}{{ with $url }}
+- {{ $name }}: {{ . }}{{ end }}{{ end }}
+
+## Posts
+{{ range where site.RegularPages "Section" "posts" }}
+- [{{ .Title }}]({{ .Permalink }}): {{ .Description | default (.Summary | plainify | htmlUnescape | truncate 140) }}{{ else }}
+- No posts yet.{{ end }}

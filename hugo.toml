@@ -1,5 +1,114 @@
-baseURL = 'https://example.org/'
+baseURL = 'https://richardgregory.dev/'
 locale = 'en-us'
-title = 'My New Hugo Project'
-theme = 'TeXify3'
+title = 'Richard Gregory'
 theme = 'hugo-texify3'
+
+enableRobotsTXT = true   # serves layouts/robots.txt
+enableGitInfo = true     # real "last modified" dates in the sitemap and JSON-LD
+
+[pagination]
+  pagerSize = 10
+
+[taxonomies]
+  tag = 'tags'
+  category = 'categories'
+
+[markup.goldmark.renderer]
+  unsafe = true   # allows raw HTML (and HTML comments) inside Markdown
+
+[sitemap]
+  changeFreq = 'monthly'
+
+# ---------------------------------------------------------------------------
+# llms.txt: a plain-text summary of the site for AI crawlers and agents.
+# Generated from layouts/index.llms.txt, so the post list stays current.
+# ---------------------------------------------------------------------------
+[outputFormats.llms]
+  mediaType = 'text/plain'
+  baseName = 'llms'
+  isPlainText = true
+  notAlternative = true
+
+[outputs]
+  home = ['HTML', 'RSS', 'llms']
+
+# ---------------------------------------------------------------------------
+# Identity. These values feed the <title>, meta description, JSON-LD
+# structured data and llms.txt, so keep them accurate and specific.
+# ---------------------------------------------------------------------------
+[params]
+  title = 'Richard Gregory'
+  author = 'Richard Gregory'
+  jobTitle = 'Ethereum Protocol Engineer'
+  tagline = 'Ethereum protocol engineer, post-quantum consensus testing'
+  description = 'Richard Gregory builds test infrastructure for post-quantum Ethereum: black-box interoperability testing of lean consensus clients across the libp2p wire layer and HTTP tooling.'
+  availability = 'Open to remote protocol engineering roles and research collaborations.'
+  location = 'Port Harcourt, Nigeria (UTC+1)'
+  # email = 'you@example.com'   # optional; also adds an author line to the RSS feed
+
+  # Topics you want to be found for. Used in JSON-LD "knowsAbout" and llms.txt.
+  knowsAbout = [
+    'Ethereum consensus',
+    'Lean Ethereum',
+    'Post-quantum cryptography',
+    'Hash-based signatures (XMSS)',
+    'Client interoperability testing',
+    'Differential testing',
+    'libp2p',
+    'Rust',
+    'Python',
+  ]
+  keywords = ['Richard Gregory', 'Ethereum', 'lean consensus', 'post-quantum', 'leanXMSS', 'interoperability testing']
+
+  # Profiles. Every non-empty value becomes a JSON-LD "sameAs" link and a
+  # rel="me" link, which tells search engines these accounts are all you.
+  [params.social]
+    github = 'https://github.com/richardgreg'
+    x = ''          # e.g. 'https://x.com/yourhandle'
+    linkedin = ''   # e.g. 'https://www.linkedin.com/in/yourhandle'
+    farcaster = ''  # e.g. 'https://farcaster.xyz/yourhandle'
+    telegram = ''   # e.g. 'https://t.me/yourhandle'
+
+  # Theme settings
+  footnote = 'Built with <a class=link href=https://gohugo.io target=_blank rel=noopener>Hugo</a> and <a class=link href=https://github.com/michaelneuper/hugo-texify3 target=_blank rel=noopener>TeXify3</a>'
+  dateFormat = '2 January 2006'
+  rootFontSize = '105%'
+  math = true
+  toc = true
+  numberedSubtitles = true
+  emphasisWithDots = false
+  enableDuckDuckGoSearchBox = false
+  showReadingTime = true
+  customCSS = []
+  customJS = []
+
+  # The theme reads these; empty means "off".
+  [params.commentEngine]
+    code = ''
+  [params.buymeacoffee]
+    code = ''
+
+  [params.sharingbuttons]
+    twitter = true
+    linkedin = true
+    hackernews = true
+    telegram = true
+    email = true
+
+[menus]
+  [[menus.main]]
+    name = 'Writing'
+    url = '/posts/'
+    weight = 10
+  [[menus.main]]
+    name = 'CV'
+    url = '/cv/'
+    weight = 20
+  [[menus.main]]
+    name = 'GitHub'
+    url = 'https://github.com/richardgreg'
+    weight = 30
+  [[menus.main]]
+    name = 'RSS'
+    url = '/index.xml'
+    weight = 40
