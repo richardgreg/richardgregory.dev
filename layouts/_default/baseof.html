@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+{{- /*
+  Site-level override of the TeXify3 baseof.html.
+  Changes from the theme's version:
+    - SEO-friendly <title> and a plain-text meta description (no HTML from summaries)
+    - JSON-LD structured data (partials/seo/jsonld.html) instead of Hugo's microdata schema
+    - rel="me" links for every profile in [params.social]
+    - Buymeacoffee widget removed
+  If you update the theme, diff its baseof.html against this file.
+*/ -}}
+<html lang="{{ .Site.Language.Locale }}" style="font-size: {{ .Site.Params.rootFontSize | default "100%" }}">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- title -->
+  {{ if .IsHome }}
+  <title>{{ .Site.Title }}{{ with .Site.Params.tagline }} · {{ . }}{{ end }}</title>
+  {{ else }}
+  <title>{{ .Title }} · {{ .Site.Title }}</title>
+  {{ end }}
+
+  <!-- author -->
+  <meta name="author" content="{{ .Site.Params.author }}">
+
+  <!-- description -->
+  {{ if .Description }}
+  <meta name="description" content="{{ .Description }}">
+  {{ else if and .IsPage .Summary }}
+  <meta name="description" content="{{ .Summary | plainify | htmlUnescape | truncate 160 }}">
+  {{ else }}
+  <meta name="description" content="{{ .Site.Params.description }}">
+  {{ end }}
+
+  <!-- keywords -->
+  {{ with .Keywords }}
+  <meta name="keywords" content="{{ delimit . ", " }}">
+  {{ else }}
+  {{ with .Site.Params.keywords }}<meta name="keywords" content="{{ delimit . ", " }}">{{ end }}
+  {{ end }}
+
+  <!-- favicon -->
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ "images/apple-touch-icon.png" | absURL }}">
+  <link rel="icon" type="image/png" sizes="192x192" href="{{ "images/android-chrome-192x192.png" | absURL }}">
+
+  <!-- math -->
+  {{ if or .Params.math .Site.Params.math }}
+  {{ partial "math.html" . }}
+  {{ end }}
+
+  <!-- opengraph + twitter cards -->
+  {{ template "_internal/opengraph.html" . }}
+  {{ template "_internal/twitter_cards.html" . }}
+
+  <!-- canonical -->
+  <link rel="canonical" href="{{ .Permalink }}">
+
+  <!-- identity: tells search engines these profiles are the same person -->
+  {{ range $name, $url := .Site.Params.social }}
+  {{ with $url }}<link rel="me" href="{{ . }}">{{ end }}
+  {{ end }}
+
+  <!-- rss -->
+  {{ range .AlternativeOutputFormats -}}
+  {{ printf `<link rel="%s" type="%s" href="%s" title="%s" />` .Rel .MediaType.Type .Permalink $.Site.Title | safeHTML }}
+  {{ end -}}
+
+  <!-- structured data -->
+  {{ partial "seo/jsonld.html" . }}
+
+  <!-- style -->
+  {{ $options := dict "transpiler" "dartsass" "targetPath" "css/common.css" }}
+  {{ with resources.Get "sass/layouts/common.scss" | toCSS $options | postCSS | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
+  {{ end }}
+
+  {{ $options := dict "transpiler" "dartsass" "targetPath" "css/content.css" }}
+  {{ with resources.Get "sass/layouts/content.scss" | toCSS $options | postCSS | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
+  {{ end }}
+
+  {{ block "head" . }}{{ end }}
+</head>
+
+<body>
+  <div id="wrapper">
+    {{ partial "header.html" . }}
+    {{ block "main" . }}{{ end }}
+    {{ partial "footer.html" . }}
+  </div>
+
+  <!-- javascript -->
+  <script src='{{ "js/script.js" | absURL }}' defer></script>
+
+  <!-- custom css -->
+  {{ range .Site.Params.customCSS }}
+  <link media="screen" rel="stylesheet" href="{{ . | absURL }}" />
+  {{ end }}
+
+  <!-- custom js -->
+  {{ range .Site.Params.customJS }}
+  <script src="{{ . | absURL }}"></script>
+  {{ end }}
+
+  <!-- google analytics (only renders if configured) -->
+  {{ template "_internal/google_analytics.html" . }}
+
+</body>
+
+</html>

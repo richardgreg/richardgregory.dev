@@ -1,0 +1,12 @@
+{{- /* Usage in Markdown: {{< recent-posts limit=5 >}} */ -}}
+{{- $limit := int (.Get "limit" | default 5) -}}
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+{{- with $posts -}}
+<ul>
+  {{- range first $limit . }}
+  <li><a class="link" href="{{ .RelPermalink }}">{{ .Title }}</a> <small>· {{ .PublishDate.Format site.Params.dateFormat }}</small></li>
+  {{- end }}
+</ul>
+{{- else -}}
+<p><em>First post coming soon. Subscribe via <a class="link" href="{{ "index.xml" | relURL }}">RSS</a>.</em></p>
+{{- end -}}
