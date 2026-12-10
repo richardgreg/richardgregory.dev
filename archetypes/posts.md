@@ -8,7 +8,7 @@ draft = true
 description = ''
 
 tags = []        # specific terms people search for, e.g. ['leanXMSS', 'libp2p', 'differential testing']
-categories = []  # broad buckets, e.g. ['Interop testing'], ['Cryptography'], ['Notes']
+categories = ['Technical']  # 'Technical' or 'Non-technical': decides where it's listed on the homepage
 
 math = false     # true if the post uses $LaTeX$
 toc = true

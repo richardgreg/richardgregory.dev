@@ -2,33 +2,48 @@
 title = 'Richard Gregory'
 +++
 
-**Ethereum protocol engineer.** I build test infrastructure for post-quantum Ethereum: black-box interoperability testing of lean consensus clients written in Rust, Zig and Python, across both the libp2p wire layer and the HTTP tooling endpoints.
+# Richard Gregory
 
-Open to remote protocol engineering roles and research collaborations. [CV](/cv/) · [GitHub](https://github.com/richardgreg) · [RSS](/index.xml)
+<p class="tagline">consensus testing · test infrastructure · Rust · Ethereum</p>
+
+I build test infrastructure for Ethereum consensus clients: spec tests, Hive interop simulators and differential testing. Currently learning hash-based signatures (leanXMSS) so I can test Ethereum's post-quantum upgrade.
 
 ---
 
-## Focus
+## Writings
 
-- **Post-quantum consensus.** Lean Ethereum replaces BLS signatures with hash-based signatures (leanXMSS) so the protocol stays secure against quantum attackers. My work checks that independent client implementations agree with each other and with the executable spec.
-- **Differential testing.** Driving multiple clients through the same scenarios and comparing what they do, first over HTTP to prove the comparison machinery, then at the libp2p wire layer, which is the real interoperability surface.
-- **Validator key lifecycle.** leanXMSS keys are stateful: each signature consumes key state. Testing how clients manage that state over a validator's lifetime is next.
+{{< posts-by-category order="Technical,Non-technical" >}}
 
-## Writing
+[All posts](/posts/)
 
-{{< recent-posts limit=5 >}}
+---
 
-[All posts →](/posts/)
+## Builds
 
-## Builds & contributions
+### Ethereum testing
 
-<!-- TODO: add a repo link to each item, and add anything else you want shown. -->
+<!-- TODO: link each item to its repo, and confirm the description. -->
 
-- **Lean Ethereum client interop.** Interoperability test suite for lean consensus clients (Ream, Zeam and others) against `leanSpec`, run by a Hive-style orchestrator.
-- **Ethereum Protocol Fellowship.** Permissionless participant, working in Rust.
+- **Lean consensus interop simulator**: a Hive simulator that runs lean consensus clients against each other and against the `leanSpec` reference.
 
-## Contact
+<!-- Add Rust-track artifacts here as each one ships, under a "### Rust" heading, e.g.:
+- [ssz-rs-lite](https://github.com/richardgreg/...): SSZ encoding and Merkleization in Rust
+-->
 
-<!-- TODO: add your preferred contact (email, X or Telegram). -->
+---
 
-The fastest way to reach me is a message on [GitHub](https://github.com/richardgreg).
+## Open source
+
+<!-- TODO: link each item (EPF final update, internship project pages). -->
+
+- **Ethereum Protocol Fellowship**: audited and extended the lean consensus interop test suite, using Lighthouse's `ef_tests` as the reference architecture.
+- **Linux Foundation** internship
+- **Outreachy** internship
+
+---
+
+## Connect
+
+[GitHub](https://github.com/richardgreg) <!-- add: · [X](...) · [LinkedIn](...) -->
+
+Open to remote protocol engineering roles: consensus testing, spec hardening and test infrastructure.

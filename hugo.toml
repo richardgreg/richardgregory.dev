@@ -39,26 +39,25 @@ enableGitInfo = true     # real "last modified" dates in the sitemap and JSON-LD
 [params]
   title = 'Richard Gregory'
   author = 'Richard Gregory'
-  jobTitle = 'Ethereum Protocol Engineer'
-  tagline = 'Ethereum protocol engineer, post-quantum consensus testing'
-  description = 'Richard Gregory builds test infrastructure for post-quantum Ethereum: black-box interoperability testing of lean consensus clients across the libp2p wire layer and HTTP tooling.'
-  availability = 'Open to remote protocol engineering roles and research collaborations.'
+  jobTitle = 'Protocol Engineer, Consensus Testing'
+  tagline = 'Ethereum consensus testing and Rust'
+  description = 'Richard Gregory builds test infrastructure for Ethereum consensus clients: spec tests, Hive interop simulators and differential testing, in Rust and Python.'
+  availability = 'Open to remote protocol engineering roles: consensus testing, spec hardening and test infrastructure.'
   location = 'Port Harcourt, Nigeria (UTC+1)'
   # email = 'you@example.com'   # optional; also adds an author line to the RSS feed
 
   # Topics you want to be found for. Used in JSON-LD "knowsAbout" and llms.txt.
   knowsAbout = [
     'Ethereum consensus',
-    'Lean Ethereum',
-    'Post-quantum cryptography',
-    'Hash-based signatures (XMSS)',
+    'Consensus spec tests',
+    'Hive',
     'Client interoperability testing',
     'Differential testing',
-    'libp2p',
+    'Lean Ethereum',
     'Rust',
     'Python',
   ]
-  keywords = ['Richard Gregory', 'Ethereum', 'lean consensus', 'post-quantum', 'leanXMSS', 'interoperability testing']
+  keywords = ['Richard Gregory', 'Ethereum', 'consensus testing', 'Hive', 'lean consensus', 'interoperability testing', 'Rust']
 
   # Profiles. Every non-empty value becomes a JSON-LD "sameAs" link and a
   # rel="me" link, which tells search engines these accounts are all you.
@@ -79,7 +78,7 @@ enableGitInfo = true     # real "last modified" dates in the sitemap and JSON-LD
   emphasisWithDots = false
   enableDuckDuckGoSearchBox = false
   showReadingTime = true
-  customCSS = []
+  customCSS = ['css/custom.css']
   customJS = []
 
   # The theme reads these; empty means "off".

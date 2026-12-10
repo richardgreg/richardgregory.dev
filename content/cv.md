@@ -1,34 +1,29 @@
 +++
 title = 'CV'
-description = 'CV of Richard Gregory, Ethereum protocol engineer: post-quantum consensus client interoperability testing, Rust and Python, open-source background.'
+description = 'CV of Richard Gregory, protocol engineer focused on Ethereum consensus testing: spec tests, Hive interop simulators and differential testing in Rust and Python.'
 profilePage = true
 toc = false
 +++
 
 # Richard Gregory
 
-Ethereum protocol engineer · Port Harcourt, Nigeria (UTC+1) · Open to remote roles
+Protocol engineer, consensus testing · Port Harcourt, Nigeria (UTC+1) · Open to remote roles
 
 [GitHub](https://github.com/richardgreg) · [Writing](/posts/)
 <!-- TODO: add email / LinkedIn / X here. -->
 
 ## Summary
 
-Software engineer moving from three years of professional web2 work into Ethereum protocol development. Currently building black-box interoperability tests for post-quantum consensus clients in the lean Ethereum ecosystem.
+Software engineer moving from three years of professional web2 work into Ethereum protocol development, focused on consensus client testing: spec tests, interop simulators and differential testing. Currently studying hash-based signatures (leanXMSS) to test Ethereum's post-quantum upgrade.
 
 ## Protocol work
 
-**Lean Ethereum: client interoperability testing**
-<!-- TODO: dates, e.g. 2026 – present -->
+**Ethereum Protocol Fellowship: lean consensus interop testing**
+<!-- TODO: dates, and a link to your project proposal or final update -->
 
-- Black-box interoperability testing of post-quantum consensus clients: Ream (Rust), Zeam (Zig) and others, against the `leanSpec` Python executable spec.
-- Differential testing across two layers: HTTP/JSON-RPC tooling endpoints and the libp2p wire layer.
-- Working toward validator key lifecycle tests for stateful leanXMSS hash-based signatures.
-
-**Ethereum Protocol Fellowship**
-<!-- TODO: cohort / dates -->
-
-- Permissionless participant, working in Rust.
+- Audited and extended the interoperability test suite for lean consensus clients (Ream, Zeam and others) against the `leanSpec` Python reference.
+- Used Lighthouse's `ef_tests` as the reference architecture for the test harness.
+- Differential testing across two layers: HTTP/JSON-RPC tooling endpoints and the libp2p wire layer, driven by a Hive-style orchestrator.
 
 ## Experience
 
@@ -42,14 +37,16 @@ Software engineer moving from three years of professional web2 work into Ethereu
 
 <!-- TODO: add the project names and dates for each internship. -->
 
-- **Linux Foundation** mentorship / internship: project name.
+- **Linux Foundation** internship: project name.
 - **Outreachy** internship: project name.
 
 ## Skills
 
 - **Languages:** Rust, Python
-- **Protocol:** Ethereum consensus, libp2p, hash-based signatures (XMSS), differential and interoperability testing
+- **Testing:** consensus spec tests (`ef_tests` patterns), Hive simulators, differential and interoperability testing
+- **Protocol:** Ethereum consensus, libp2p, SSZ
 - **Tooling:** Linux, Git, Docker <!-- TODO: confirm and extend -->
+- **Currently learning:** hash-based signatures (leanXMSS), post-quantum consensus
 
 ## Education
 
