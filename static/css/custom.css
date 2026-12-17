@@ -1,0 +1,27 @@
+/* Homepage readability tweaks on top of TeXify3.
+   The theme underlines links inside posts (.content) but not on the
+   homepage (#content.index), which makes link lists hard to scan. */
+#content.index a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+#content.index a:hover {
+  text-decoration: none;
+}
+
+/* A little more air between homepage sections. */
+#content.index h2 {
+  margin-top: 1.6em;
+}
+#content.index h3 {
+  margin-top: 1.2em;
+}
+#content.index hr {
+  margin: 1.8em 0;
+}
+
+/* The one-line identity under the name. */
+#content.index .tagline {
+  margin-top: -0.4em;
+  letter-spacing: 0.01em;
+}
