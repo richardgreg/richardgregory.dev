@@ -39,9 +39,18 @@ enableGitInfo = true     # real "last modified" dates in the sitemap and JSON-LD
 [params]
   title = 'Richard Gregory'
   author = 'Richard Gregory'
+  # FRAMEWORK (jobTitle): the title you'd answer to in an interview, worded
+  # the way job posts word it. Same title as the headline on /cv/.
   jobTitle = 'Protocol Engineer, Consensus Testing'
+  # FRAMEWORK (tagline): one short phrase, [domain] + [specialism]. Should
+  # agree with the tagline on the homepage.
   tagline = 'Ethereum consensus testing and Rust'
+  # FRAMEWORK (description): third person, under ~155 characters.
+  # [Name] + [what you do] + [for whom] + 2 or 3 search terms. This is the
+  # default snippet search engines and AI crawlers read about you.
   description = 'Richard Gregory builds test infrastructure for Ethereum consensus clients: spec tests, Hive interop simulators and differential testing, in Rust and Python.'
+  # FRAMEWORK (availability): [role you want] + [what you bring]. Keep it
+  # identical to the line under "Connect" on the homepage.
   availability = 'Open to remote protocol engineering roles: consensus testing, spec hardening and test infrastructure.'
   location = 'Port Harcourt, Nigeria (UTC+1)'
   # email = 'you@example.com'   # optional; also adds an author line to the RSS feed
