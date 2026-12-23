@@ -1,134 +1,57 @@
 +++
 title = 'CV'
-# FRAMEWORK (description): third person, under ~155 characters. Name + role +
-# 2 or 3 terms people search for + one differentiator. Google shows this
-# under the page title, so write it as the answer to "who is Richard Gregory?"
-description = 'CV of Richard Gregory, protocol engineer focused on Ethereum consensus testing: spec tests, Hive interop simulators and differential testing in Rust and Python.'
+description = 'CV of Richard Gregory, software engineer in test infrastructure and developer tooling: Python, pytest, CI, test suite audits and Ethereum client testing.'
 profilePage = true
 toc = false
 +++
 
-<!--
-WRITING GUIDE. Each FRAMEWORK block sits above the text it helps you replace.
-The existing text is a placeholder: keep, rewrite or delete it.
-Delete each block once you've written your version. HTML comments are
-published in the page source, so none of these should reach main.
-
-Rules for the whole CV:
-  1. Every line is a claim you can defend for 20 minutes in an interview.
-  2. Describe your contribution, not the project's scope.
-  3. Prefer numbers and links to adjectives.
-  4. The CV and the homepage tell the same story; the CV adds dates and proof.
--->
-
 # Richard Gregory
 
-<!-- FRAMEWORK: headline line
-[Title you can defend in an interview] · [location + timezone] · [availability]
-Title test: if a recruiter searched this title, would your page be a fair
-match? Use the same title as `jobTitle` in hugo.toml.
--->
+Software Engineer, Test Infrastructure · Port Harcourt, Nigeria (UTC+1) · Open to remote roles
 
-Protocol engineer, consensus testing · Port Harcourt, Nigeria (UTC+1) · Open to remote roles
-
-[GitHub](https://github.com/richardgreg) · [Writing](/posts/)
-<!-- TODO: add email / LinkedIn / X here. -->
+[Email](mailto:gregory.o.richard@gmail.com) · [GitHub](https://github.com/richardgreg) · [LinkedIn](https://www.linkedin.com/in/richardgreg) · [Writing](/posts/)
 
 ## Summary
 
-<!-- FRAMEWORK: summary, 3 sentences: IDENTITY, BRIDGE, VECTOR
-  1. IDENTITY: who you are now, as a role plus a focus. Not who you were.
-  2. BRIDGE: which specific skills from earlier work make you better at
-     this work (shipping production systems, debugging, owning something
-     end to end...). Name them; "transferable skills" says nothing.
-  3. VECTOR: what you're building toward and the role you want next.
-Decide first: lead with the transition ("moving from web2 into...") or lead
-with what you do now and let the history sit under Experience? The first is
-candid about a career change; the second reads more senior. Choose on purpose.
--->
+I work on test frameworks, CI and developer tooling, mostly in Python, inside large open-source codebases. In 2026 I audited the shared test suite for Ethereum's post-quantum consensus clients and found that 536 of its 993 fork-choice checks were never enforced. I'm looking for remote work in test infrastructure, developer tooling or protocol testing.
 
-Software engineer moving from three years of professional web2 work into Ethereum protocol development, focused on consensus client testing: spec tests, interop simulators and differential testing. Currently studying hash-based signatures (leanXMSS) to test Ethereum's post-quantum upgrade.
+## Test infrastructure
 
-## Protocol work
+**Integration test hardening, Ethereum Protocol Fellowship** (permissionless participant) · 2026 · [final report](https://hackmd.io/@gregcardo/BJDFbGLnzx)
 
-<!-- FRAMEWORK: protocol work
-Header: **Program: project** · dates · link to proposal or final update
-Each bullet: ACTION VERB + WHAT + SCOPE + RESULT
-  - Verb: what you did (audited, wrote, found, ported, designed, fixed).
-  - What: the artifact or system you touched.
-  - Scope: how big (clients covered, test cases, endpoints, spec sections).
-  - Result: what changed because of you (bugs found, coverage added, PRs
-    merged, who adopted it).
-Accuracy pass: for each bullet below, ask "did I do this, or is this what
-the project does?" Rewrite or cut anything in the second group.
-Aim for 3 bullets, strongest first.
--->
+Hive is the shared platform that tests independent implementations of the Ethereum network against one specification.
 
-**Ethereum Protocol Fellowship: lean consensus interop testing**
-<!-- TODO: dates, and a link to your project proposal or final update -->
+- [Audited](https://hackmd.io/@gregcardo/SkoKG0TTGx) what the suite really checked. It enforced 457 of 993 fork-choice checks and 76 of 331 state-transition values.
+- Traced 397 silently skipped checks to mismatched field names, and wrote the fix in Rust with unit tests. Compared results before and after on seven clients, with no new failures ([#1602](https://github.com/ethereum/hive/pull/1602), open).
+- Extended the response format and wrote new checks, which would take enforced state-transition values from 76 to 280. A run on seven clients showed that none report the new state root yet, so each needs an update first ([#1637](https://github.com/ethereum/hive/pull/1637), open).
 
-- Audited and extended the interoperability test suite for lean consensus clients (Ream, Zeam and others) against the `leanSpec` Python reference.
-- Used Lighthouse's `ef_tests` as the reference architecture for the test harness.
-- Differential testing across two layers: HTTP/JSON-RPC tooling endpoints and the libp2p wire layer, driven by a Hive-style orchestrator.
+**Open-source contributor, Ethereum execution-spec-tests and execution-specs** · Jan 2024 – Aug 2025
 
-## Experience
+execution-spec-tests is the Python and pytest framework that generates the tests Ethereum execution clients run. I had 10 pull requests merged.
 
-<!-- TODO: replace with your real roles: company, title, dates and one or two lines each. -->
+- **Input validation:** made a core test API reject invalid arguments, which had been silently ignored, and fixed the existing tests this exposed ([#1739](https://github.com/ethereum/execution-spec-tests/pull/1739)).
+- **Command-line tools:** fixed a cache option that was being ignored ([#1851](https://github.com/ethereum/execution-spec-tests/pull/1851)) and added direct fixture extraction, replacing separate download scripts ([#1861](https://github.com/ethereum/execution-spec-tests/pull/1861)).
+- **CI:** added changelog format checks to CI, pre-commit and tox ([#1691](https://github.com/ethereum/execution-spec-tests/pull/1691)).
+- **Specification code:** refactored test setup and receipt logic in execution-specs, the Python specification of Ethereum's execution layer ([#884](https://github.com/ethereum/execution-specs/pull/884)).
 
-<!-- FRAMEWORK: each role
-**Title**, Company · start to end
-1 to 3 bullets, each shaped: "Did X, measured by Y, by doing Z."
-Choose bullets for what transfers to protocol work, not for what felt
-biggest at the time. Prompts:
-  - What did you build that ran in production, and for how many users?
-  - What broke, and how did you find and fix it?
-  - What did you own end to end?
-  - Where did you write tests, CI or tooling that others relied on?
--->
+## Other experience
 
-**Software Engineer**, Company name · 20XX – 20XX
-
-- What you built, and its impact.
-
-## Open source
-
-<!-- TODO: add the project names and dates for each internship. -->
-
-<!-- FRAMEWORK: each internship
-**Org**: [project name](link) · dates
-One line: what you shipped, plus the evidence (merged PRs, feature landed,
-docs or tool other people use). Add a second line only if it shows a skill
-the rest of the CV doesn't.
--->
-
-- **Linux Foundation** internship: project name.
-- **Outreachy** internship: project name.
+- **Documentation contributor, Optimism** · Apr 2024 – Mar 2025. 20 merged pull requests for people who run blockchain infrastructure, including an expanded [batcher configuration reference](https://github.com/ethereum-optimism/docs/pull/1215) and a guide to the [proxyd request router](https://github.com/ethereum-optimism/docs/pull/857).
+- **Independent software engineer** · 2022 – 2024. Python Discord bots with permissions and LLM chat, and small client websites.
+- **The Linux Foundation** · Jun – Aug 2022. API endpoints and V2 profile configuration, with unit and integration tests to a coverage target of at least 80%.
+- **Outreachy intern, Fedora Project** · Dec 2020 – Jun 2021. Designed and deployed CI for the Fedora documentation site, with automated dead-link detection and email alerts.
 
 ## Skills
 
-<!-- FRAMEWORK: skills
-Rule: list a skill only if something on this page or your GitHub shows it.
-If it helps you stay honest, sort by depth:
-  - Production: used to ship work others depended on.
-  - Working: built real things with it.
-  - Learning: in progress, and labelled as such.
-Check each line below against the rule. In particular: does Rust belong
-under Languages, under Currently learning, or both with a qualifier?
--->
-
-- **Languages:** Rust, Python
-- **Testing:** consensus spec tests (`ef_tests` patterns), Hive simulators, differential and interoperability testing
-- **Protocol:** Ethereum consensus, libp2p, SSZ
-- **Tooling:** Linux, Git, Docker <!-- TODO: confirm and extend -->
-- **Currently learning:** hash-based signatures (leanXMSS), post-quantum consensus
+- **Languages:** Python (main), TypeScript/JavaScript, Go, Rust (used for the Hive work)
+- **Testing:** pytest, fixture design, integration testing, coverage auditing
+- **Infrastructure:** CI/CD, pre-commit, tox, Docker, Linux, Git
+- **Backend:** API design, SQL and NoSQL databases
+- **Ethereum:** Hive, execution-layer tests, consensus fork-choice and state-transition fixtures
 
 ## Education
 
-<!-- FRAMEWORK (optional): one line under the degree if a project, thesis or
-habit from it shows engineering rigor that you still use. Otherwise leave
-the degree on its own. -->
-
-**BSc Mechanical Engineering**, Kwame Nkrumah University of Science and Technology (KNUST), Ghana
+**BSc Mechanical Engineering**, Kwame Nkrumah University of Science and Technology (KNUST), Ghana · 2015
 
 ## Languages
 
