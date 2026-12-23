@@ -33,10 +33,10 @@ enableGitInfo = true     # "last modified" dates in the sitemap and JSON-LD
 [params]
   title = 'Richard Gregory'
   author = 'Richard Gregory'
-  jobTitle = 'Software Engineer, Test Infrastructure Engineer'
+  jobTitle = 'Software Engineer, Test Infrastructure'
   tagline = 'Test Infrastructure, Ethereum post-quantum consensus testing'
   description = "Richard Gregory is a software engineer working on test infrastructure. He finds tests that pass but check too little, most recently in Ethereum client suites."
-  availability = 'Open to remote roles in test infrastructure, developer tooling, protocol testing, client interoperability and test infrastructure.'
+  availability = 'Open to remote roles in test infrastructure, developer tooling, protocol testing and client interoperability.'
   location = 'Port Harcourt, Nigeria (UTC+1)'
 
   knowsAbout = [
