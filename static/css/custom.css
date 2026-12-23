@@ -25,3 +25,13 @@
   margin-top: -0.4em;
   letter-spacing: 0.01em;
 }
+
+/* The theme sets no space between homepage paragraphs and lists. */
+#content.index p,
+#content.index ul {
+  margin-top: 0.6em;
+  margin-bottom: 0.6em;
+}
+#content.index li {
+  margin-bottom: 0.3em;
+}
