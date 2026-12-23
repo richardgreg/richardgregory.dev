@@ -1,5 +1,115 @@
-baseURL = 'https://example.org/'
+baseURL = 'https://richardgregory.dev/'
 locale = 'en-us'
-title = 'My New Hugo Project'
-theme = 'TeXify3'
+title = 'Richard Gregory'
 theme = 'hugo-texify3'
+
+enableRobotsTXT = true
+enableGitInfo = true     # "last modified" dates in the sitemap and JSON-LD
+
+[pagination]
+  pagerSize = 10
+
+[taxonomies]
+  tag = 'tags'
+  category = 'categories'
+
+[markup.goldmark.renderer]
+  unsafe = true   # allows raw HTML inside Markdown
+
+[sitemap]
+  changeFreq = 'monthly'
+
+# Generates /llms.txt from layouts/index.llms.txt
+[outputFormats.llms]
+  mediaType = 'text/plain'
+  baseName = 'llms'
+  isPlainText = true
+  notAlternative = true
+
+[outputs]
+  home = ['HTML', 'RSS', 'llms']
+
+# Feeds the page titles, meta descriptions, JSON-LD and llms.txt
+[params]
+  title = 'Richard Gregory'
+  author = 'Richard Gregory'
+  jobTitle = 'Software Engineer, Test Infrastructure Engineer'
+  tagline = 'Test Infrastructure, Ethereum post-quantum consensus testing'
+  description = "Richard Gregory is a software engineer working on test infrastructure. He finds tests that pass but check too little, most recently in Ethereum client suites."
+  availability = 'Open to remote roles in test infrastructure, developer tooling, protocol testing, client interoperability and test infrastructure.'
+  location = 'Port Harcourt, Nigeria (UTC+1)'
+
+  knowsAbout = [
+    'Ethereum consensus testing',
+    'Client interoperability testing',
+    'Fork-choice and state-transition tests',
+    'Hive',
+    'execution-spec-tests',
+    'Lean Ethereum',
+    'Test infrastructure',
+    'Test suite auditing',
+    'Python',
+    'Rust',
+    'Developer Tooling',
+    'pytest',
+    'CI/CD',
+    'Agentic workflow'
+  ]
+  keywords = [
+    'Richard Gregory',
+    'Ethereum',
+    'consensus testing',
+    'protocol testing',
+    'post-quantum consensus',
+    'client interoperability',
+    'Hive',
+    'lean consensus',
+    'test infrastructure',
+  ]
+
+  footnote = 'Built with <a class=link href=https://gohugo.io target=_blank rel=noopener>Hugo</a> and <a class=link href=https://github.com/michaelneuper/hugo-texify3 target=_blank rel=noopener>TeXify3</a>'
+  dateFormat = '2 January 2006'
+  rootFontSize = '105%'
+  math = true
+  toc = true
+  numberedSubtitles = true
+  emphasisWithDots = false
+  enableDuckDuckGoSearchBox = false
+  showReadingTime = true
+  customCSS = ['css/custom.css']
+
+  # Each profile becomes a JSON-LD "sameAs" link and a rel="me" link
+  [params.social]
+    github = 'https://github.com/richardgreg'
+    linkedin = 'https://www.linkedin.com/in/richardgreg'
+    hackmd = 'https://hackmd.io/@gregcardo'
+    x = 'https://x.com/gregcardo'
+
+  # The theme's post template reads this key; empty means comments are off
+  [params.commentEngine]
+    code = ''
+
+  [params.sharingbuttons]
+    twitter = true
+    linkedin = true
+    hackernews = true
+    telegram = true
+    email = true
+
+[menus]
+  [[menus.main]]
+    name = 'Writing'
+    url = '/posts/'
+    weight = 10
+  [[menus.main]]
+    name = 'CV'
+    url = '/cv/'
+    weight = 20
+  [[menus.main]]
+    name = 'GitHub'
+    url = 'https://github.com/richardgreg'
+    weight = 30
+  [[menus.main]]
+    name = 'RSS'
+    url = '/index.xml'
+    weight = 40

@@ -1,0 +1,66 @@
+{{- /*
+  JSON-LD structured data (schema.org).
+  - Every page: the Person (you), defined once with a stable @id.
+  - Home page and any page with `profilePage: true` (the CV): a ProfilePage about that Person.
+  - Posts: a BlogPosting authored by that Person.
+  Values come from [params] in hugo.toml.
+  Maps are built with newScratch/SetInMap (not merge) so camelCase keys such
+  as jobTitle and sameAs keep their case.
+*/ -}}
+{{- $home := site.Home.Permalink -}}
+{{- $personID := printf "%s#person" $home -}}
+{{- $websiteID := printf "%s#website" $home -}}
+{{- $iso := "2006-01-02T15:04:05Z07:00" -}}
+{{- $s := newScratch -}}
+
+{{- /* Person */ -}}
+{{- $s.SetInMap "person" "@type" "Person" -}}
+{{- $s.SetInMap "person" "@id" $personID -}}
+{{- $s.SetInMap "person" "name" site.Params.author -}}
+{{- $s.SetInMap "person" "url" $home -}}
+{{- with site.Params.jobTitle -}}{{- $s.SetInMap "person" "jobTitle" . -}}{{- end -}}
+{{- with site.Params.description -}}{{- $s.SetInMap "person" "description" . -}}{{- end -}}
+{{- with site.Params.knowsAbout -}}{{- $s.SetInMap "person" "knowsAbout" . -}}{{- end -}}
+{{- with site.Params.location -}}{{- $s.SetInMap "person" "homeLocation" (dict "@type" "Place" "name" .) -}}{{- end -}}
+{{- $sameAs := slice -}}
+{{- range $name, $url := site.Params.social -}}
+  {{- with $url -}}{{- $sameAs = $sameAs | append . -}}{{- end -}}
+{{- end -}}
+{{- with $sameAs -}}{{- $s.SetInMap "person" "sameAs" . -}}{{- end -}}
+
+{{- /* WebSite */ -}}
+{{- $website := dict "@type" "WebSite" "@id" $websiteID "url" $home "name" site.Title "publisher" (dict "@id" $personID) -}}
+
+{{- $graph := slice ($s.Get "person") $website -}}
+
+{{- if or .IsHome .Params.profilePage -}}
+  {{- /* ProfilePage: home and CV */ -}}
+  {{- $profile := dict
+      "@type" "ProfilePage"
+      "url" .Permalink
+      "name" (cond .IsHome site.Title .Title)
+      "mainEntity" (dict "@id" $personID)
+      "isPartOf" (dict "@id" $websiteID)
+      "dateModified" (.Lastmod.Format $iso)
+  -}}
+  {{- $graph = $graph | append $profile -}}
+
+{{- else if and .IsPage (eq .Section "posts") -}}
+  {{- /* BlogPosting */ -}}
+  {{- $s.SetInMap "post" "@type" "BlogPosting" -}}
+  {{- $s.SetInMap "post" "headline" .Title -}}
+  {{- $s.SetInMap "post" "description" (.Description | default (.Summary | plainify | htmlUnescape | truncate 160)) -}}
+  {{- $s.SetInMap "post" "url" .Permalink -}}
+  {{- $s.SetInMap "post" "mainEntityOfPage" .Permalink -}}
+  {{- $s.SetInMap "post" "datePublished" (.PublishDate.Format $iso) -}}
+  {{- $s.SetInMap "post" "dateModified" (.Lastmod.Format $iso) -}}
+  {{- $s.SetInMap "post" "author" (dict "@id" $personID) -}}
+  {{- $s.SetInMap "post" "publisher" (dict "@id" $personID) -}}
+  {{- $s.SetInMap "post" "isPartOf" (dict "@id" $websiteID) -}}
+  {{- $s.SetInMap "post" "inLanguage" site.Language.Locale -}}
+  {{- $s.SetInMap "post" "wordCount" .WordCount -}}
+  {{- with .Params.tags -}}{{- $s.SetInMap "post" "keywords" . -}}{{- end -}}
+  {{- $graph = $graph | append ($s.Get "post") -}}
+{{- end -}}
+
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>

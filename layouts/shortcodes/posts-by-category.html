@@ -1,0 +1,24 @@
+{{- /*
+  Lists posts grouped under category headings, in a fixed order.
+  Usage in Markdown:  {{< posts-by-category order="Technical,Non-technical" >}}
+  A post appears here when its front matter has a matching category, e.g.
+    categories = ['Technical']
+  Empty categories are skipped; if there are no posts at all, a short note shows.
+*/ -}}
+{{- $order := split (.Get "order" | default "Technical,Non-technical") "," -}}
+{{- $all := where site.RegularPages "Section" "posts" -}}
+{{- if not $all -}}
+<p><em>First post coming soon. Follow along via <a href="{{ "index.xml" | relURL }}">RSS</a>.</em></p>
+{{- else -}}
+  {{- range $order -}}
+    {{- $cat := trim . " " -}}
+    {{- with where $all "Params.categories" "intersect" (slice $cat) -}}
+<h3>{{ $cat }}</h3>
+<ul>
+      {{- range . }}
+  <li><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ with .Description }} · {{ . }}{{ end }}</li>
+      {{- end }}
+</ul>
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
